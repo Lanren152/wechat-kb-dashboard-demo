@@ -506,3 +506,31 @@ a.bar-row:hover .bar-label { color: var(--blue); }
   box-shadow: 0 26px 0 #edf3fb, 0 52px 0 #edf3fb;
 }
 @keyframes skeleton { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+
+/* KPI 图标、表格与头像 */
+.stat { position: relative; }
+.stat-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.stat-icon.cyan { background: #e6f7f9; color: var(--cyan); }
+.stat-icon.green { background: var(--green-soft); color: var(--green); }
+.stat-icon.red { background: var(--red-soft); color: var(--red); }
+.stat-icon.ink { background: var(--bg-strong); color: var(--ink-2); }
+.stat-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.table-wrap table thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+.table-wrap tbody tr:nth-child(even) { background: #fbfdff; }
+.table-wrap td, .table-wrap th { font-variant-numeric: tabular-nums; }
+.table-person { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.table-avatar {
+  width: 24px; height: 24px; flex: none; display: grid; place-items: center;
+  border-radius: 50%; background: var(--blue-soft); color: var(--blue);
+  font-size: 10px; font-weight: 650;
+}
+.topbar h1 { font-size: 22px; }

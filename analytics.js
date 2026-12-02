@@ -30,7 +30,9 @@ function analyticsHash(tab, filters = {}, extra = {}) {
 }
 
 function analyticsKpi(label, value, sub = "") {
-  return `<div class="stat card"><div class="stat-label">${escapeHtml(label)}</div><div class="stat-value">${escapeHtml(value)}</div><div class="stat-sub">${escapeHtml(sub)}</div></div>`;
+  const icon = label.includes("人") ? "users" : label.includes("天") || label.includes("日期") ? "calendar" : label.includes("字") || label.includes("长度") ? "chart" : label.includes("引用") || label.includes("缺失") ? "layers" : "chat";
+  const tone = icon === "users" ? "cyan" : icon === "calendar" ? "green" : icon === "layers" ? "ink" : "";
+  return `<div class="stat card"><div class="stat-icon ${tone}" aria-hidden="true"><svg><use href="#i-${icon}"/></svg></div><div class="stat-label">${escapeHtml(label)}</div><div class="stat-value">${escapeHtml(value)}</div><div class="stat-sub">${escapeHtml(sub)}</div></div>`;
 }
 
 function epochDate(epoch) {
@@ -217,7 +219,7 @@ async function renderAnalyticsPeople(body, query, filters, sort) {
   body.innerHTML = `
     <section class="card card-pad" style="margin-bottom:14px"><div class="card-head"><div><h3>人物排行</h3><p>发言次数和文字量分开，避免把短消息刷屏当贡献</p></div><div class="result-foot"><a class="btn" href="/api/analytics/export?dataset=people${query ? "&" + query.slice(1) : ""}">导出 CSV</a><select class="select" id="people-sort">${sortOptions.map(([key, label]) => `<option value="${key}" ${sort === key ? "selected" : ""}>${label}</option>`).join("")}</select></div></div></section>
     <div class="table-wrap card"><table><thead><tr><th>#</th><th>人物</th><th>消息</th><th>字数</th><th>平均/条</th><th>总活跃天</th><th>连续天</th><th>活跃率</th><th>日均消息</th><th>深夜</th><th>提问</th><th>被引用</th><th>连发</th></tr></thead><tbody>
-      ${items.map((item, index) => `<tr><td>${index + 1}</td><td><a class="link-btn" href="#/chat?sender=${encodeURIComponent(item.wxid)}">${escapeHtml(cleanSenderName(item.sender_name, item.wxid))}</a></td><td>${fmtNumber(item.message_count)}</td><td>${fmtNumber(item.chars)}</td><td>${item.avg_chars}</td><td>${fmtNumber(item.active_days)}</td><td>${fmtNumber(item.longest_day_streak)}</td><td>${Math.round((item.active_rate || 0) * 100)}%</td><td>${item.messages_per_active_day}</td><td>${fmtNumber(item.night_count)}</td><td>${fmtNumber(item.question_count)}</td><td>${fmtNumber(item.quoted_count)}</td><td>${fmtNumber(item.longest_streak)}</td></tr>`).join("")}
+      ${items.map((item, index) => `<tr><td>${index + 1}</td><td><span class="table-person"><span class="table-avatar" aria-hidden="true">${escapeHtml(senderInitial(item.sender_name))}</span><a class="link-btn" href="#/chat?sender=${encodeURIComponent(item.wxid)}">${escapeHtml(cleanSenderName(item.sender_name, item.wxid))}</a></span></td><td>${fmtNumber(item.message_count)}</td><td>${fmtNumber(item.chars)}</td><td>${item.avg_chars}</td><td>${fmtNumber(item.active_days)}</td><td>${fmtNumber(item.longest_day_streak)}</td><td>${Math.round((item.active_rate || 0) * 100)}%</td><td>${item.messages_per_active_day}</td><td>${fmtNumber(item.night_count)}</td><td>${fmtNumber(item.question_count)}</td><td>${fmtNumber(item.quoted_count)}</td><td>${fmtNumber(item.longest_streak)}</td></tr>`).join("")}
     </tbody></table></div>`;
   $("#people-sort")?.addEventListener("change", (event) => {
     location.hash = analyticsHash("people", filters, { sort: event.target.value });
