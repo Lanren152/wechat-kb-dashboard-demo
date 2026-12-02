@@ -29,6 +29,12 @@ function analyticsHash(tab, filters = {}, extra = {}) {
   return `#/analytics?${params.toString()}`;
 }
 
+function ringGauge(label, pct, tone, note) {
+  const value = Math.max(0, Math.min(100, Number(pct) || 0));
+  const display = value === 100 ? "100" : value.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+  return `<div class="ring-card card"><div class="ring" style="--p:${value.toFixed(2)};--ring-color:var(--${tone})"><span>${display}%</span></div><div><b>${escapeHtml(label)}</b><small>${escapeHtml(note)}</small></div></div>`;
+}
+
 function analyticsKpi(label, value, sub = "") {
   const icon = label.includes("人") ? "users" : label.includes("天") || label.includes("日期") ? "calendar" : label.includes("字") || label.includes("长度") ? "chart" : label.includes("引用") || label.includes("缺失") ? "layers" : "chat";
   const tone = icon === "users" ? "cyan" : icon === "calendar" ? "green" : icon === "layers" ? "ink" : "";
@@ -320,10 +326,11 @@ async function renderAnalyticsInteractions(body) {
 async function renderAnalyticsQuality(body) {
   const data = await api("/api/analytics/quality");
   body.innerHTML = `
-    <div class="stat-grid">${analyticsKpi("消息", fmtNumber(data.messages), "当前库")}
-      ${analyticsKpi("FTS 覆盖", `${Math.round(data.fts_coverage * 100)}%`, `${fmtNumber(data.fts_rows)} 行`)}
-      ${analyticsKpi("引用匹配", `${(data.quote_match_rate * 100).toFixed(2)}%`, `${fmtNumber(data.resolved_quotes)} / ${fmtNumber(data.quotes)}`)}
-      ${analyticsKpi("缺失发送者", fmtNumber(data.missing_sender), "系统/未知身份")}</div>
+    <div class="ring-grid">
+      ${ringGauge("FTS 覆盖", data.fts_coverage * 100, "blue", `${fmtNumber(data.fts_rows)} 行索引`)}
+      ${ringGauge("引用匹配", data.quote_match_rate * 100, "green", `${fmtNumber(data.resolved_quotes)} / ${fmtNumber(data.quotes)}`)}
+      ${ringGauge("发送者完整", (1 - data.missing_sender / Math.max(1, data.messages)) * 100, "ink", `${fmtNumber(data.missing_sender)} 条缺失`)}
+    </div>
     <div class="data-grid" style="margin-top:16px">
       <section class="card card-pad"><div class="card-head"><div><h3>导入批次</h3></div></div><div class="table-wrap"><table><thead><tr><th>批次</th><th>消息</th><th>开始</th><th>结束</th><th>状态</th></tr></thead><tbody>${data.batches.map((item) => `<tr><td>#${item.id}</td><td>${fmtNumber(item.message_count)}</td><td>${escapeHtml(epochDate(item.range_start))}</td><td>${escapeHtml(epochDate(item.range_end))}</td><td>${escapeHtml(item.status)}</td></tr>`).join("")}</tbody></table></div></section>
       <section class="card card-pad"><div class="card-head"><div><h3>完整性与媒体</h3></div></div><div class="detail-list">

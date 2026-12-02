@@ -547,3 +547,34 @@ a.bar-row:hover .bar-label { color: var(--blue); }
 .range-pills button { min-height: 28px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; }
 .range-pills button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(23,59,112,.12); }
 @media (max-width: 860px) { .range-pills button { min-height: 44px; } }
+
+.kpi-spark { position: absolute; right: 14px; bottom: 14px; width: 92px; height: 28px; opacity: .85; }
+.rank-avatar {
+  width: 24px; height: 24px; flex: none; display: grid; place-items: center;
+  border-radius: 50%; background: var(--blue-soft); color: var(--blue);
+  font-size: 10px; font-weight: 650;
+}
+.chart-card { transition: box-shadow 160ms ease, border-color 160ms ease; }
+.chart-card:hover { box-shadow: 0 14px 34px rgba(23,59,112,.09); border-color: #d9e6f6; }
+.table-rank {
+  display: inline-grid; place-items: center; width: 24px; height: 24px;
+  border-radius: 50%; background: var(--bg-strong); color: var(--muted);
+  font-size: 10px; font-weight: 650;
+}
+.table-rank.top { background: var(--blue-soft); color: var(--blue); }
+.ring-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-bottom: 16px; }
+.ring-card { display: flex; align-items: center; gap: 14px; padding: 16px; }
+.ring {
+  position: relative;
+  width: 62px; height: 62px; flex: none; border-radius: 50%;
+  background: conic-gradient(var(--ring-color) calc(var(--p) * 1%), var(--bg-strong) 0);
+  display: grid; place-items: center;
+}
+.ring::after {
+  content: ""; width: 46px; height: 46px; border-radius: 50%; background: var(--surface);
+}
+.ring span { position: absolute; font-size: 12px; font-weight: 700; color: var(--ink); }
+.ring-card b { display: block; font-size: 13px; }
+.ring-card small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+@media (max-width: 860px) { .ring-grid { grid-template-columns: minmax(0,1fr); } }
+.rank-item:has(.rank-avatar) { grid-template-columns: 18px 24px minmax(0, 1fr) auto; }
