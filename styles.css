@@ -537,7 +537,13 @@ a.bar-row:hover .bar-label { color: var(--blue); }
 
 .kpi-card.primary { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 14px 30px rgba(40,120,232,.24); }
 .kpi-card.primary .kpi-label, .kpi-card.primary .kpi-note { color: rgba(255,255,255,.76); }
-.kpi-card.primary .kpi-icon { background: rgba(255,255,255,.16); color: #fff; }
+.kpi-card.primary .kpi-icon { background: #1e5ec2; color: #fff; }
 .kpi-card.primary .kpi-arrow { color: rgba(255,255,255,.8); }
 .kpi-card.primary:hover { border-color: var(--blue); box-shadow: 0 18px 38px rgba(40,120,232,.3); }
 .kpi-card.primary .kpi-value { color: #fff; }
+
+.trend-actions { display: flex; align-items: center; gap: 12px; }
+.range-pills { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg); }
+.range-pills button { min-height: 28px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; }
+.range-pills button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(23,59,112,.12); }
+@media (max-width: 860px) { .range-pills button { min-height: 44px; } }

@@ -23,8 +23,8 @@ function dashRank(items, valueKey, nameKey, limit = 5) {
   }).join("")}</div>`;
 }
 
-function dashTrend(days) {
-  const points = (days || []).slice(-30);
+function dashTrend(days, range = 30) {
+  const points = (days || []).slice(-range);
   if (points.length < 2) return `<div class="trend-empty">当前范围不足以绘制趋势</div>`;
   const width = 620;
   const height = 210;
@@ -144,7 +144,7 @@ async function renderDashboard() {
     </section>
 
     <section class="overview-grid">
-      <section class="card chart-card card-pad"><div class="card-head"><div><h3>发言趋势</h3><p>最近 30 个活跃日 · 当前筛选范围</p></div><a class="link-btn" href="#/analytics?tab=time">时间分析</a></div>${dashTrend(stats.days)}</section>
+      <section class="card chart-card card-pad"><div class="card-head"><div><h3>发言趋势</h3><p>最近活跃日 · 当前筛选范围</p></div><div class="trend-actions"><div class="range-pills" id="trend-range" role="group" aria-label="趋势范围"><button type="button" data-range="3">近3天</button><button type="button" data-range="7">近7天</button><button type="button" data-range="30" aria-pressed="true">近30天</button></div><a class="link-btn" href="#/analytics?tab=time">时间分析</a></div></div><div id="trend-chart">${dashTrend(stats.days, 30)}</div></section>
       <section class="card chart-card card-pad"><div class="card-head"><div><h3>消息类型分布</h3><p>图片等媒体仍只有占位</p></div><a class="link-btn" href="#/analytics?tab=messages">消息分析</a></div>${dashDonut(stats.kinds)}</section>
       <section class="card chart-card card-pad"><div class="card-head"><div><h3>热门关键词</h3><p>词频、消息数、人数分开统计</p></div><a class="link-btn" href="#/analytics?tab=keywords">全部</a></div>
         ${topKeywords.length ? `<div class="rank-list">${topKeywords.map((item, index) => `<a class="rank-item" href="${analyticsHash("keywords", {}, { term: item.term })}"><span class="rank-index">${index + 1}</span><span class="rank-main"><span class="rank-name">${escapeHtml(item.term)}</span><span class="rank-meta">${fmtNumber(item.message_count)} 条 · ${fmtNumber(item.people_count)} 人</span><span class="rank-bar"><span style="width:${Math.max(3, Number(item.total_count) / maxWord * 100)}%"></span></span></span><span class="rank-value">${fmtNumber(item.total_count)} 次</span></a>`).join("")}</div>` : emptyState("关键词索引未建立", "到数据分析页重建关键词。")}
@@ -163,4 +163,12 @@ async function renderDashboard() {
       <section class="card compact-card"><div class="card-head"><div><h3>数据质量</h3><p>统计口径可解释</p></div><a class="link-btn" href="#/analytics?tab=quality">详情</a></div><div class="quality-list">${qualityCells.map(([label, value]) => `<div class="quality-cell"><span>${label}</span><b>${value}</b></div>`).join("")}</div><p class="hint">当前覆盖 ${escapeHtml(fmtDate(stats.first_time))} 至 ${escapeHtml(fmtDate(stats.last_time))}，不以短期样本推断长期规律。</p></section>
       <section class="agent-card"><div class="agent-orb"></div><h3>从数据到研究</h3><p>本地统计负责发现线索，Agent 负责语义归纳。当前先完成可追溯的本地分析。</p><a class="btn" href="#/analytics">打开数据分析 <svg style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8"><use href="#i-arrow"/></svg></a></section>
     </section>`;
+  $$("#trend-range [data-range]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const range = Number(button.dataset.range || 30);
+      $$("#trend-range [data-range]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      const box = $("#trend-chart");
+      if (box) box.innerHTML = dashTrend(stats.days, range);
+    });
+  });
 }
