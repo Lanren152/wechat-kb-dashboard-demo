@@ -23,15 +23,15 @@ function dashRank(items, valueKey, nameKey, limit = 5) {
   }).join("")}</div>`;
 }
 
-function dashSparkline(days) {
+function dashSparkline(days, field = "count") {
   const points = (days || []).slice(-14);
   if (points.length < 2) return "";
-  const max = Math.max(1, ...points.map((item) => Number(item.count || 0)));
+  const max = Math.max(1, ...points.map((item) => Number(item[field] || 0)));
   const width = 92;
   const height = 28;
   const step = width / Math.max(1, points.length - 1);
-  const line = points.map((item, index) => `${index ? "L" : "M"}${(index * step).toFixed(1)},${(height - Number(item.count || 0) / max * (height - 4) - 2).toFixed(1)}`).join(" ");
-  return `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true"><path d="${line}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const line = points.map((item, index) => `${index ? "L" : "M"}${(index * step).toFixed(1)},${(height - Number(item[field] || 0) / max * (height - 4) - 2).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true"><path d="${line}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
 function dashTrend(days, range = 30) {
@@ -149,8 +149,8 @@ async function renderDashboard() {
 
     <section class="kpi-grid" aria-label="核心指标">
       <a class="kpi-card primary" href="#/chat" aria-label="打开聊天记录"><div class="kpi-icon"><svg><use href="#i-chat"/></svg></div><div class="kpi-body"><div class="kpi-label">消息总数</div><div class="kpi-value">${dashCompact(stats.total_messages)}</div><div class="kpi-note">当前导入范围</div></div><span class="kpi-arrow" aria-hidden="true">→</span><span class="kpi-spark" aria-hidden="true">${dashSparkline(stats.days)}</span></a>
-      <a class="kpi-card" href="#/people" aria-label="打开人物列表"><div class="kpi-icon cyan"><svg><use href="#i-users"/></svg></div><div class="kpi-body"><div class="kpi-label">活跃人数</div><div class="kpi-value">${fmtNumber(stats.senders)}</div><div class="kpi-note">按 wxid 聚合 · ${fmtNumber(stats.sender_names)} 个显示名</div></div><span class="kpi-arrow" aria-hidden="true">→</span></a>
-      <a class="kpi-card" href="#/analytics?tab=messages" aria-label="打开消息分析"><div class="kpi-icon green"><svg><use href="#i-chat"/></svg></div><div class="kpi-body"><div class="kpi-label">文字总量</div><div class="kpi-value">${dashCompact(stats.text_chars)}</div><div class="kpi-note">正文与占位符字符</div></div><span class="kpi-arrow" aria-hidden="true">→</span></a>
+      <a class="kpi-card" href="#/people" aria-label="打开人物列表"><div class="kpi-icon cyan"><svg><use href="#i-users"/></svg></div><div class="kpi-body"><div class="kpi-label">活跃人数</div><div class="kpi-value">${fmtNumber(stats.senders)}</div><div class="kpi-note">按 wxid 聚合 · ${fmtNumber(stats.sender_names)} 个显示名</div></div><span class="kpi-arrow" aria-hidden="true">→</span><span class="kpi-spark cyan" aria-hidden="true">${dashSparkline(stats.days, "people")}</span></a>
+      <a class="kpi-card" href="#/analytics?tab=messages" aria-label="打开消息分析"><div class="kpi-icon green"><svg><use href="#i-chat"/></svg></div><div class="kpi-body"><div class="kpi-label">文字总量</div><div class="kpi-value">${dashCompact(stats.text_chars)}</div><div class="kpi-note">正文与占位符字符</div></div><span class="kpi-arrow" aria-hidden="true">→</span><span class="kpi-spark green" aria-hidden="true">${dashSparkline(stats.days, "chars")}</span></a>
       <a class="kpi-card" href="#/analytics?tab=time" aria-label="打开时间分析"><div class="kpi-icon red"><svg><use href="#i-calendar"/></svg></div><div class="kpi-body"><div class="kpi-label">数据范围</div><div class="kpi-value">${fmtNumber(stats.active_days)} 天</div><div class="kpi-note">有消息的活跃日</div></div><span class="kpi-arrow" aria-hidden="true">→</span></a>
     </section>
 

@@ -578,3 +578,17 @@ a.bar-row:hover .bar-label { color: var(--blue); }
 .ring-card small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
 @media (max-width: 860px) { .ring-grid { grid-template-columns: minmax(0,1fr); } }
 .rank-item:has(.rank-avatar) { grid-template-columns: 18px 24px minmax(0, 1fr) auto; }
+.kpi-spark { color: #fff; }
+.kpi-spark.cyan { color: var(--cyan); }
+.kpi-spark.green { color: var(--green); }
+.kpi-card .kpi-body { max-width: calc(100% - 96px); }
+@media (max-width: 620px) {
+  .kpi-spark { display: none; }
+  .kpi-card .kpi-body { max-width: 100%; }
+  .kpi-value { font-size: 26px; white-space: nowrap; }
+  .kpi-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .trend-actions { width: 100%; gap: 8px; }
+  .trend-actions .link-btn { display: none; }
+  .range-pills { width: 100%; justify-content: space-between; }
+  .range-pills button { flex: 1; min-height: 40px; padding: 0 8px; }
+}
