@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>群聊知识库 · 整站静态快照</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./design.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script defer src="./fixtures.js"></script>
+  <script defer src="./demo-api.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./analytics.js"></script>
+  <script defer src="./dashboard.js"></script>
+  <script defer src="./answer.js"></script>
+  <script defer src="./views.js"></script>
+  <script defer src="./topics.js"></script>
+  <script defer src="./me.js"></script>
+  <script defer src="./compare.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主内容</a>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 16v-5M12 16V7M16 16v-8M20 16v-3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-4 3-6 6.5-6s5.9 2 6.5 6M16 5.5a3 3 0 0 1 0 5.8M17 14c2.6.4 4 2.4 4.5 5"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.09A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.09A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.09A1.7 1.7 0 0 0 15.4 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.1.38.3.72.6 1 .3.3.7.4 1.1.4h.09v4h-.09a1.7 1.7 0 0 0-1.1.4 1.7 1.7 0 0 0-.6 1.2z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+  </svg>
+
+  <div class="app-frame">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">知</div>
+        <div class="brand-text">
+          <strong>群聊知识库</strong>
+          <span id="brand-group">本地知识工作台</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="主导航">
+        <a href="#/dashboard" data-route="dashboard"><svg><use href="#i-grid"/></svg><span>总览</span></a>
+        <a href="#/chat" data-route="chat"><svg><use href="#i-chat"/></svg><span>聊天记录</span></a>
+        <a href="#/search" data-route="search"><svg><use href="#i-search"/></svg><span>全局搜索</span></a>
+        <a href="#/answer" data-route="answer"><svg><use href="#i-spark"/></svg><span>研究问答</span></a>
+        <a href="#/topics" data-route="topics"><svg><use href="#i-layers"/></svg><span>专题知识</span></a>
+        <a href="#/analytics" data-route="analytics"><svg><use href="#i-chart"/></svg><span>数据分析</span></a>
+        <a href="#/discussions" data-route="discussions"><svg><use href="#i-layers"/></svg><span>讨论片段</span></a>
+        <a href="#/people" data-route="people"><svg><use href="#i-users"/></svg><span>人物</span></a>
+        <a href="#/me" data-route="me"><svg><use href="#i-users"/></svg><span>我的</span></a>
+        <a href="#/views" data-route="views"><svg><use href="#i-spark"/></svg><span>观点追踪</span></a>
+        <a href="#/data" data-route="data"><svg><use href="#i-db"/></svg><span>数据管理</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="local-state"><span class="dot"></span>本地就绪</div>
+        <p>原始聊天记录只读，统计与检索在本机完成。</p>
+        <div class="side-links">
+          <a href="#/data"><svg><use href="#i-settings"/></svg>设置</a>
+          <button type="button" id="about-btn"><svg><use href="#i-info"/></svg>关于</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="打开导航">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar-title">
+          <p class="eyebrow" id="eyebrow">群聊知识库 · 本地数据工作台</p>
+          <h1 id="page-title">总览</h1>
+        </div>
+        <form class="global-search" id="global-search" role="search">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="global-q" name="q" type="search" placeholder="搜索消息、人物、股票代码" autocomplete="off" aria-label="全局搜索">
+          <kbd>Enter</kbd>
+        </form>
+        <div class="topbar-context" id="topbar-context">本地数据</div>
+        <button class="btn global-filter-btn" id="global-filter-btn" type="button" aria-expanded="false" aria-controls="global-filter-panel">筛选<span class="filter-count" id="global-filter-count" hidden>0</span></button>
+        <div class="topbar-badge" title="当前为本地模式"><span class="dot"></span>本地</div>
+        <button class="topbar-avatar" id="me-btn" type="button" title="选择我是谁" aria-label="选择我是谁"><span id="me-avatar-text">我</span></button>
+      </header>
+
+      <div class="global-filter-panel" id="global-filter-panel" hidden>
+        <form class="toolbar card" id="global-filter-form">
+          <div class="field"><label for="gf-start">开始日期</label><input class="input" id="gf-start" name="start" type="date"></div>
+          <div class="field"><label for="gf-end">结束日期</label><input class="input" id="gf-end" name="end" type="date"></div>
+          <div class="field"><label for="gf-sender">人物</label><input class="input" id="gf-sender" name="sender" placeholder="名字或 wxid"></div>
+          <div class="field"><label for="gf-kind">类型</label><select class="select" id="gf-kind" name="kind">
+            <option value="">全部类型</option>
+            <option value="text">文本</option>
+            <option value="quote">引用</option>
+            <option value="image">图片</option>
+            <option value="link">链接</option>
+            <option value="file">文件</option>
+            <option value="video">视频</option>
+            <option value="voice">语音</option>
+          </select></div>
+          <button class="btn primary" type="submit">应用全局筛选</button>
+          <button class="btn" type="button" id="global-filter-clear">清空</button>
+        </form>
+        <div class="global-filter-chips" id="global-filter-chips"></div>
+      </div>
+
+      <main id="app" tabindex="-1">
+        <div class="loading-panel">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>正在加载本地知识库</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="drawer-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
