@@ -314,7 +314,7 @@ function parseHash() {
 
 function setNav(name) {
   const route = name === "message" ? "chat" : name;
-  $$(".nav a").forEach((link) => {
+  $$(".nav a, .mobile-tabs a").forEach((link) => {
     if (link.dataset.route === route) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
@@ -501,10 +501,15 @@ function chatToolbar() {
         <option value="">全部类型</option>
         ${Object.entries(KIND_LABELS).map(([key, label]) => `<option value="${key}" ${state.chat.kind === key ? "selected" : ""}>${label}</option>`).join("")}
       </select></div>
-      <div class="field"><label for="chat-start">开始日期</label><input class="input" id="chat-start" name="start" type="date" value="${escapeHtml(state.chat.start)}"></div>
-      <div class="field"><label for="chat-end">结束日期</label><input class="input" id="chat-end" name="end" type="date" value="${escapeHtml(state.chat.end)}"></div>
       <button class="btn primary" type="submit">筛选</button>
       <button class="btn" type="button" id="chat-reset">清空</button>
+      <details class="filter-more">
+        <summary>日期范围</summary>
+        <div class="filter-more-grid">
+          <div class="field"><label for="chat-start">开始日期</label><input class="input" id="chat-start" name="start" type="date" value="${escapeHtml(state.chat.start)}"></div>
+          <div class="field"><label for="chat-end">结束日期</label><input class="input" id="chat-end" name="end" type="date" value="${escapeHtml(state.chat.end)}"></div>
+        </div>
+      </details>
     </form>`;
 }
 
@@ -607,13 +612,18 @@ async function renderSearch(params = new URLSearchParams()) {
       </div>
       <div class="filter-row">
         <div class="field"><label for="search-sender">发送者</label><input class="input" id="search-sender" name="sender" value="${escapeHtml(sender)}" placeholder="名字或 wxid"></div>
-        <div class="field"><label for="search-start">开始日期</label><input class="input" id="search-start" name="start" type="date" value="${escapeHtml(start)}"></div>
-        <div class="field"><label for="search-end">结束日期</label><input class="input" id="search-end" name="end" type="date" value="${escapeHtml(end)}"></div>
         <div class="field"><label for="search-kind">类型</label><select class="select" id="search-kind" name="kind">
           <option value="">全部类型</option>
           ${Object.entries(KIND_LABELS).map(([key, label]) => `<option value="${key}" ${kind === key ? "selected" : ""}>${label}</option>`).join("")}
         </select></div>
       </div>
+      <details class="filter-more">
+        <summary>日期范围</summary>
+        <div class="filter-more-grid">
+          <div class="field"><label for="search-start">开始日期</label><input class="input" id="search-start" name="start" type="date" value="${escapeHtml(start)}"></div>
+          <div class="field"><label for="search-end">结束日期</label><input class="input" id="search-end" name="end" type="date" value="${escapeHtml(end)}"></div>
+        </div>
+      </details>
     </form>
     <div id="search-results"><div class="loading-panel"><div class="spinner"></div></div></div>`;
   $("#search-form")?.addEventListener("submit", (event) => {

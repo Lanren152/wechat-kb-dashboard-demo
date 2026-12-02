@@ -55,15 +55,20 @@ function barRows(items, labelKey, valueKey, options = {}) {
 function analyticsToolbar(tab, filters) {
   return `
     <form class="toolbar card" id="analytics-filters">
-      <div class="field"><label for="an-start">开始日期</label><input class="input" id="an-start" name="start" type="date" value="${escapeHtml(filters.start)}"></div>
-      <div class="field"><label for="an-end">结束日期</label><input class="input" id="an-end" name="end" type="date" value="${escapeHtml(filters.end)}"></div>
-      <div class="field"><label for="an-sender">发送者</label><input class="input" id="an-sender" name="sender" value="${escapeHtml(filters.sender)}" placeholder="名字或 wxid"></div>
+      <div class="field"><label for="an-sender">人物</label><input class="input" id="an-sender" name="sender" value="${escapeHtml(filters.sender)}" placeholder="名字或 wxid"></div>
       <div class="field"><label for="an-kinds">类型</label><select class="select" id="an-kinds" name="kinds">
         <option value="">全部类型</option>
         ${Object.entries(KIND_LABELS).map(([key, label]) => `<option value="${key}" ${filters.kinds === key ? "selected" : ""}>${label}</option>`).join("")}
       </select></div>
       <button class="btn primary" type="submit">应用筛选</button>
       <button class="btn" type="button" id="an-reset">清空</button>
+      <details class="filter-more">
+        <summary>日期范围</summary>
+        <div class="filter-more-grid">
+          <div class="field"><label for="an-start">开始日期</label><input class="input" id="an-start" name="start" type="date" value="${escapeHtml(filters.start)}"></div>
+          <div class="field"><label for="an-end">结束日期</label><input class="input" id="an-end" name="end" type="date" value="${escapeHtml(filters.end)}"></div>
+        </div>
+      </details>
     </form>`;
 }
 

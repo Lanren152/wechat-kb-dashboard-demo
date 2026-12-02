@@ -469,3 +469,40 @@ a.bar-row:hover .bar-label { color: var(--blue); }
   .analysis-tab { flex: 0 0 auto; }
   .bar-row { grid-template-columns: 62px minmax(80px, 1fr) 48px; }
 }
+
+/* 视觉统一：字号阶梯、卡片、控件、筛选与骨架 */
+.page-head h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 700; letter-spacing: -0.03em; }
+.page-head p { font-size: 13px; }
+.card { border-color: #e6eef9; box-shadow: var(--shadow); }
+.card-head h3 { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
+.card-head p { font-size: 12px; }
+.stat { padding: 16px 20px; }
+.stat-value { font-size: clamp(30px, 3.2vw, 38px); font-weight: 700; font-variant-numeric: tabular-nums; }
+.toolbar { padding: 16px; gap: 12px; }
+.field label { font-size: 11px; color: var(--muted); }
+.input, .select { min-height: 42px; border-radius: var(--radius-sm); border-color: var(--line-strong); background: #fbfdff; font-size: 13px; }
+.btn { min-height: 42px; border-radius: var(--radius-sm); border-color: var(--line-strong); color: var(--ink-2); font-size: 13px; font-weight: 600; }
+.btn:hover { border-color: #b9cbe3; background: #f4f8fe; }
+.btn.primary { border-color: var(--blue); background: var(--blue); color: #fff; }
+.btn.danger { border-color: rgba(225, 91, 91, .35); color: var(--red); background: var(--red-soft); }
+.filter-more { flex: 1 0 100%; border-top: 1px solid var(--line); padding-top: 8px; }
+.filter-more summary { display: inline-flex; align-items: center; min-height: 32px; color: var(--muted); font-size: 11px; cursor: pointer; list-style: none; }
+.filter-more summary::-webkit-details-marker { display: none; }
+.filter-more summary::before { content: "+"; margin-right: 6px; color: var(--weak); }
+.filter-more[open] summary::before { content: "−"; }
+.filter-more-grid { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+.loading-panel { display: block; min-height: 170px; padding: 20px; }
+.loading-panel .spinner { display: none; }
+.loading-panel p { margin: 64px 0 0; color: var(--weak); font-size: 11px; text-align: left; }
+.loading-panel::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #edf3fb 25%, #f7faff 37%, #edf3fb 63%);
+  background-size: 400% 100%;
+  animation: skeleton 1.4s ease infinite;
+  box-shadow: 0 26px 0 #edf3fb, 0 52px 0 #edf3fb;
+}
+@keyframes skeleton { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }

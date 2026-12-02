@@ -67,10 +67,15 @@ async function renderViews(params = new URLSearchParams()) {
     <form class="toolbar card" id="views-filter">
       <div class="field"><label for="view-entity">研究对象</label><select class="select" id="view-entity" name="entity_id">${entities.map((item) => `<option value="${item.id}" ${item.id === selectedId ? "selected" : ""}>${escapeHtml(item.canonical_name)} · ${fmtNumber(item.mention_count)} 次</option>`).join("")}</select></div>
       <div class="field"><label for="view-person">人物</label><input class="input" id="view-person" name="person" value="${escapeHtml(person)}" placeholder="名字或 wxid"></div>
-      <div class="field"><label for="view-start">开始日期</label><input class="input" id="view-start" name="start" type="date" value="${escapeHtml(start)}"></div>
-      <div class="field"><label for="view-end">结束日期</label><input class="input" id="view-end" name="end" type="date" value="${escapeHtml(end)}"></div>
       <button class="btn primary" type="submit">查看时间线</button>
       <button class="btn" type="button" id="view-reset">清空</button>
+      <details class="filter-more">
+        <summary>日期范围</summary>
+        <div class="filter-more-grid">
+          <div class="field"><label for="view-start">开始日期</label><input class="input" id="view-start" name="start" type="date" value="${escapeHtml(start)}"></div>
+          <div class="field"><label for="view-end">结束日期</label><input class="input" id="view-end" name="end" type="date" value="${escapeHtml(end)}"></div>
+        </div>
+      </details>
     </form>
     <div id="views-body"><div class="loading-panel"><div class="spinner"></div><p>正在读取实体提及</p></div></div>`;
   $("#views-filter")?.addEventListener("submit", (event) => {

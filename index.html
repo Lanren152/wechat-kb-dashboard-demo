@@ -48,17 +48,26 @@
         </div>
       </div>
       <nav class="nav" aria-label="主导航">
-        <a href="#/dashboard" data-route="dashboard"><svg><use href="#i-grid"/></svg><span>总览</span></a>
-        <a href="#/chat" data-route="chat"><svg><use href="#i-chat"/></svg><span>聊天记录</span></a>
-        <a href="#/search" data-route="search"><svg><use href="#i-search"/></svg><span>全局搜索</span></a>
-        <a href="#/answer" data-route="answer"><svg><use href="#i-spark"/></svg><span>研究问答</span></a>
-        <a href="#/topics" data-route="topics"><svg><use href="#i-layers"/></svg><span>专题知识</span></a>
-        <a href="#/analytics" data-route="analytics"><svg><use href="#i-chart"/></svg><span>数据分析</span></a>
-        <a href="#/discussions" data-route="discussions"><svg><use href="#i-layers"/></svg><span>讨论片段</span></a>
-        <a href="#/people" data-route="people"><svg><use href="#i-users"/></svg><span>人物</span></a>
-        <a href="#/me" data-route="me"><svg><use href="#i-users"/></svg><span>我的</span></a>
-        <a href="#/views" data-route="views"><svg><use href="#i-spark"/></svg><span>观点追踪</span></a>
-        <a href="#/data" data-route="data"><svg><use href="#i-db"/></svg><span>数据管理</span></a>
+        <div class="nav-group">
+          <p class="nav-label">工作台</p>
+          <a href="#/dashboard" data-route="dashboard"><svg><use href="#i-grid"/></svg><span>总览</span></a>
+          <a href="#/chat" data-route="chat"><svg><use href="#i-chat"/></svg><span>聊天记录</span></a>
+          <a href="#/search" data-route="search"><svg><use href="#i-search"/></svg><span>全局搜索</span></a>
+          <a href="#/answer" data-route="answer"><svg><use href="#i-spark"/></svg><span>研究问答</span></a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">知识</p>
+          <a href="#/topics" data-route="topics"><svg><use href="#i-layers"/></svg><span>专题知识</span></a>
+          <a href="#/discussions" data-route="discussions"><svg><use href="#i-layers"/></svg><span>讨论片段</span></a>
+          <a href="#/people" data-route="people"><svg><use href="#i-users"/></svg><span>人物</span></a>
+          <a href="#/views" data-route="views"><svg><use href="#i-spark"/></svg><span>观点追踪</span></a>
+          <a href="#/analytics" data-route="analytics"><svg><use href="#i-chart"/></svg><span>数据分析</span></a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">系统</p>
+          <a href="#/me" data-route="me"><svg><use href="#i-users"/></svg><span>我的</span></a>
+          <a href="#/data" data-route="data"><svg><use href="#i-db"/></svg><span>数据管理</span></a>
+        </div>
       </nav>
       <div class="sidebar-foot">
         <div class="local-state"><span class="dot"></span>本地就绪</div>
@@ -119,6 +128,14 @@
       </main>
     </div>
   </div>
+
+  <nav class="mobile-tabs" aria-label="底部导航">
+    <a href="#/dashboard" data-route="dashboard"><svg><use href="#i-grid"/></svg><span>总览</span></a>
+    <a href="#/chat" data-route="chat"><svg><use href="#i-chat"/></svg><span>聊天</span></a>
+    <a href="#/search" data-route="search"><svg><use href="#i-search"/></svg><span>搜索</span></a>
+    <a href="#/views" data-route="views"><svg><use href="#i-spark"/></svg><span>观点</span></a>
+    <a href="#/me" data-route="me"><svg><use href="#i-users"/></svg><span>我的</span></a>
+  </nav>
 
   <div id="drawer-root"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
