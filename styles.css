@@ -590,5 +590,5 @@ a.bar-row:hover .bar-label { color: var(--blue); }
   .trend-actions { width: 100%; gap: 8px; }
   .trend-actions .link-btn { display: none; }
   .range-pills { width: 100%; justify-content: space-between; }
-  .range-pills button { flex: 1; min-height: 40px; padding: 0 8px; }
+  .range-pills button { flex: 1; min-height: 44px; padding: 0 16px; }
 }
